@@ -1,0 +1,25 @@
+use std.io;
+use std.regset;
+define pin reset;
+
+module ba(bin f[0; 15], bin s[0; 15]) -> bin [0; 15] {
+  define bin o[0; 15];
+  define bin c[0; 15];
+  cmov c, s;
+  or o[0; 15], f[0; 15], c[0; 15];
+  c[2] = 1;
+  c[8] = 1;
+  and o[0; 15], self.out, c[0; 15]; // self.out = o[0; 15] because the output of and here is o
+  cmov ba.out, o[0; 15];
+}
+
+module entry() {
+  route reset; // ensures it has direct access to the pin
+  define bin i[0; 15]; // from 0 to 15, 16 bits
+  i.set_int(8);
+  define bin d[0; 15];
+  d.set_int(5);
+  define bin e[0; 15];
+  cmov e, ba(i, d);
+  std.io.println("execution halt.");
+}
