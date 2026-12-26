@@ -10,6 +10,7 @@
 #define DVCC_LEXERGENERIC_H
 
 #ifdef __cplusplus
+namespace dvcc {
 extern "C" {
 #endif
 
@@ -211,7 +212,7 @@ extern "C" {
           new_ctn *
             sizeof(*instance->buckets));
       if (!temp) {instance->errcode =-2; return -2;}
-      instance->buckets = temp;
+      instance->buckets = (lex_bucket**) temp;
       size_t old = instance->ctn;
       memset(&instance->buckets[instance->ctn], 0, sizeof(void*) * (new_ctn - instance->ctn));
       instance->ctn = new_ctn;
@@ -522,6 +523,7 @@ extern "C" {
   }
 
 #ifdef __cplusplus
+}
 }
 #endif // __cplusplus
 
